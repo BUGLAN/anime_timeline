@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番剧推荐视频生成器 - Anime Timeline</title>
+  <meta name="description" content="制作季度新番推荐视频的工具">
+
+  <!-- Google Fonts - Luxury Cinema Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dark-anime.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/preview.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%23000000'/><rect x='8' y='8' width='84' height='84' rx='4' fill='%23111111' stroke='%23d4a853' stroke-width='1'/><text x='50' y='62' text-anchor='middle' font-size='40'>🎬</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar: Data Input -->
+    <aside class="sidebar">
+      <div class="sidebar-panel">
+        <!-- Header -->
+        <div class="sidebar-header">
+          <h1 class="sidebar-title">Anime Timeline</h1>
+        </div>
+
+        <!-- Entry List -->
+        <div class="section-title">番剧列表</div>
+        <div class="entry-list" id="entryList">
+          <!-- Entries will be rendered here -->
+        </div>
+
+        <!-- Add Entry Button -->
+        <button class="add-entry-btn" id="addEntryBtn">
+          添加新番
+        </button>
+
+        <!-- Entry Form -->
+        <form class="form-section" id="entryForm" style="display: none;">
+          <h3 class="form-section-title">
+            <span id="formTitle">添加新番</span>
+          </h3>
+
+          <!-- Image Upload -->
+          <div class="form-group">
+            <label class="form-label required">主图</label>
+            <div class="image-upload-area" id="imageUploadArea">
+              <div class="image-upload-placeholder" id="imagePlaceholder">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/>
+                </svg>
+                <div>点击或拖拽上传图片</div>
+                <div style="font-size: 12px; opacity: 0.7;">支持 JPG, PNG, WebP</div>
+              </div>
+              <img class="image-upload-preview" id="imagePreview" style="display: none;">
+              <div class="image-upload-actions" id="imageActions" style="display: none;">
+                <button type="button" class="btn btn-sm btn-secondary" id="changeImageBtn">更换</button>
+                <button type="button" class="btn btn-sm btn-danger" id="removeImageBtn">删除</button>
+              </div>
+            </div>
+            <input type="file" class="file-input-hidden" id="imageInput" accept="image/jpeg,image/png,image/webp">
+            <div class="form-error" id="imageError"></div>
+          </div>
+
+          <!-- Image URL -->
+          <div class="form-group">
+            <div class="url-input-group">
+              <input type="text" class="form-input" id="imageUrl" placeholder="或输入图片URL">
+              <button type="button" class="btn btn-secondary" id="loadUrlBtn">加载</button>
+            </div>
+          </div>
+
+          <!-- Ranking & Title -->
+          <div style="display: grid; grid-template-columns: 80px 1fr; gap: var(--spacing-sm);">
+            <div class="form-group">
+              <label class="form-label required">序号</label>
+              <input type="number" class="form-input" id="ranking" min="1" placeholder="1">
+              <div class="form-error" id="rankingError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label required">番剧名称</label>
+              <input type="text" class="form-input" id="title" placeholder="输入番剧名称">
+              <div class="form-error" id="titleError"></div>
+            </div>
+          </div>
+
+          <!-- Air Date & Genre -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-sm);">
+            <div class="form-group">
+              <label class="form-label required">播出时间</label>
+              <input type="date" class="form-input" id="airDate">
+              <div class="form-error" id="airDateError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label required">题材</label>
+              <input type="text" class="form-input" id="genre" placeholder="奇幻、恋爱...">
+              <div class="form-error" id="genreError"></div>
+            </div>
+          </div>
+
+          <!-- Adaptation Type -->
+          <div class="form-group">
+            <label class="form-label required">改编类型</label>
+            <div class="adaptation-type-group">
+              <button type="button" class="adaptation-type-btn" data-type="小说改">小说改</button>
+              <button type="button" class="adaptation-type-btn" data-type="漫画改">漫画改</button>
+              <button type="button" class="adaptation-type-btn" data-type="原创">原创</button>
+            </div>
+            <input type="hidden" id="adaptationType">
+            <div class="form-error" id="adaptationTypeError"></div>
+          </div>
+
+          <!-- Studio -->
+          <div class="form-group">
+            <label class="form-label">制作公司</label>
+            <input type="text" class="form-input" id="studio" placeholder="输入制作公司">
+          </div>
+
+          <!-- Voice Actors -->
+          <div class="form-group">
+            <label class="form-label">声优</label>
+            <input type="text" class="form-input" id="voiceActors" placeholder="主要声优阵容">
+          </div>
+
+          <!-- Synopsis -->
+          <div class="form-group">
+            <label class="form-label">简介</label>
+            <div class="textarea-container">
+              <textarea class="form-input form-textarea" id="synopsis" placeholder="剧情简介..." maxlength="500"></textarea>
+              <span class="textarea-counter"><span id="synopsisCount">0</span>/500</span>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+            <button type="submit" class="btn btn-primary" id="saveBtn">保存</button>
+          </div>
+        </form>
+
+        <!-- Import/Export -->
+        <div class="io-section">
+          <button class="btn btn-secondary io-btn" id="importBtn">
+            <span>📥</span> 导入JSON
+          </button>
+          <button class="btn btn-secondary io-btn" id="exportBtn">
+            <span>📤</span> 导出JSON
+          </button>
+          <input type="file" class="file-input-hidden" id="importInput" accept=".json">
+        </div>
+
+        <!-- Test Data Button -->
+        <div class="test-section">
+          <button class="btn btn-accent test-btn" id="loadSampleBtn">
+            <span>✨</span> 加载示例数据
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content: Preview -->
+    <main class="main-content">
+      <!-- Preview Area -->
+      <section class="preview-area">
+        <!-- Preview Header -->
+        <div class="preview-header">
+          <h2 class="preview-title">预览</h2>
+          <div class="preview-info">
+            <div class="preview-info-item">
+              <span>番剧数量:</span>
+              <strong id="entryCount">0</strong>
+            </div>
+            <div class="preview-info-item">
+              <span>预计时长:</span>
+              <strong id="estimatedDuration">00:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview Canvas Container -->
+        <div class="preview-canvas-container" id="previewContainer">
+          <canvas id="previewCanvas" class="preview-canvas" width="1920" height="1080"></canvas>
+          <div class="canvas-overlay"></div>
+
+          <!-- Empty State -->
+          <div class="preview-empty" id="previewEmpty">
+            <div class="preview-empty-icon">◉</div>
+            <div class="preview-empty-text">等待内容</div>
+            <div class="preview-empty-hint">添加番剧数据后开始预览</div>
+          </div>
+
+          <!-- Fullscreen Exit Button -->
+          <button class="btn btn-secondary fullscreen-exit-btn" id="fullscreenExitBtn" style="display: none;">
+            退出全屏
+          </button>
+        </div>
+
+        <!-- Preview Controls -->
+        <div class="preview-controls">
+          <!-- Play Controls -->
+          <div class="play-controls">
+            <button class="btn btn-ghost btn-icon" id="prevBtn" title="上一个">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z"/>
+              </svg>
+            </button>
+            <button class="play-btn" id="playBtn" title="播放/暂停">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="display: none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+            <button class="btn btn-ghost btn-icon" id="nextBtn" title="下一个">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Progress -->
+          <div class="progress-section">
+            <div class="progress-bar-container" id="progressBar">
+              <div class="progress-bar-fill" id="progressFill"></div>
+              <div class="progress-bar-handle" id="progressHandle"></div>
+            </div>
+            <div class="time-display">
+              <span id="currentTime">00:00</span>
+              <span id="totalTime">00:00</span>
+            </div>
+          </div>
+
+          <!-- Speed Control -->
+          <div class="control-group speed-control">
+            <span class="control-group-label">速度</span>
+            <input type="range" class="slider speed-slider" id="speedSlider" min="25" max="300" value="100">
+            <span class="speed-value" id="speedValue">中</span>
+          </div>
+
+          <!-- Export -->
+          <div class="export-section">
+            <button class="btn btn-accent" id="exportWebMBtn">
+              导出 WebM
+            </button>
+            <button class="btn btn-secondary" id="exportMP4Btn">
+              生成 MP4 脚本
+            </button>
+            <button class="btn btn-ghost btn-icon" id="fullscreenBtn" title="全屏">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Export Progress Modal -->
+  <div class="modal-overlay" id="exportModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">导出视频</h3>
+      </div>
+      <div class="modal-body export-progress-modal">
+        <div class="export-status" id="exportStatus">正在准备导出...</div>
+        <div class="export-progress-bar">
+          <div class="export-progress-fill" id="exportProgressFill"></div>
+        </div>
+        <div id="exportPercentage">0%</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelExportBtn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js?v=20260322d"></script>
+</body>
+</html>

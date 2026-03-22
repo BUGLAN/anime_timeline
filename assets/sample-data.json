@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sample-1",
+    "ranking": 1,
+    "title": "葬送的芙莉莲",
+    "image": "https://placehold.co/400x560/1a1a2e/ffffff?text=Frieren",
+    "airDate": "2023-09-29",
+    "genre": "奇幻、冒险",
+    "adaptationType": "漫画改",
+    "studio": "MADHOUSE",
+    "voiceActors": "种崎敦美、市ノ瀬加那",
+    "synopsis": "打倒魔王的勇者一行人，在结束冒险后的故事。长生不老的精灵魔法使芙莉莲，开始寻找与人类相处的意义。"
+  },
+  {
+    "id": "sample-2",
+    "ranking": 2,
+    "title": "药屋少女的呢喃",
+    "image": "https://placehold.co/400x560/252540/ffffff?text=Kusuriya",
+    "airDate": "2023-10-21",
+    "genre": "推理、宫廷",
+    "adaptationType": "小说改",
+    "studio": "TOHO animation × OLM",
+    "voiceActors": "悠木碧、大冢刚央",
+    "synopsis": "宫廷内的药屋少女猫猫，被卷入后宫阴谋的故事。运用药学知识解决各种谜团。"
+  },
+  {
+    "id": "sample-3",
+    "ranking": 3,
+    "title": "我推的孩子",
+    "image": "https://placehold.co/400x560/6c5ce7/ffffff?text=Oshi+no+Ko",
+    "airDate": "2023-04-12",
+    "genre": "悬疑、娱乐",
+    "adaptationType": "漫画改",
+    "studio": "动画工房",
+    "voiceActors": "高桥李依、大久保瑠美",
+    "synopsis": "妇产科医生转生为自己推的偶像的孩子，在演艺圈中寻找母亲死亡的真相。"
+  },
+  {
+    "id": "sample-4",
+    "ranking": 4,
+    "title": "迷宫饭",
+    "image": "https://placehold.co/400x560/00cec9/000000?text=Dungeon+Meshi",
+    "airDate": "2024-01-04",
+    "genre": "奇幻、美食",
+    "adaptationType": "漫画改",
+    "studio": "TRIGGER",
+    "voiceActors": "熊谷健太郎、加隈亚衣",
+    "synopsis": "在地下城中冒险的同时，烹饪并食用魔物。一部独特的奇幻美食冒险故事。"
+  },
+  {
+    "id": "sample-5",
+    "ranking": 5,
+    "title": "怪兽8号",
+    "image": "https://placehold.co/400x560/a29bfe/000000?text=Kaiju+No.8",
+    "airDate": "2024-04-13",
+    "genre": "动作、科幻",
+    "adaptationType": "漫画改",
+    "studio": "Production I.G",
+    "voiceActors": "福西胜也、加藤涉",
+    "synopsis": "能够变身成怪兽的怪兽清洁工，追逐成为防卫队员梦想的故事。"
+  }
+]
